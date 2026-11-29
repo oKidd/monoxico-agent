@@ -1,6 +1,6 @@
 {
   "name": "monoxico",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Asistente de voz de escritorio Monoxico para Windows",
   "author": "Monoxico",
   "private": true,
@@ -26,11 +26,30 @@
     "appId": "com.monoxico.desktop",
     "productName": "Monoxico",
     "asar": true,
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "assets/**/*", "package.json"],
-    "extraResources": [{ "from": "artifacts/runtime", "to": "runtime" }],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "artifacts/runtime",
+        "to": "runtime"
+      }
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "assets/monoxico.ico",
       "artifactName": "Monoxico-Setup-${version}-${arch}.${ext}"
     },

@@ -187,6 +187,7 @@ function createMainWindow() {
     if(url==='https://console.groq.com/keys')void shell.openExternal(url).catch(error=>console.error('[external-link]',error));
     return {action:'deny'};
   });
+  mainWindow.webContents.on('did-fail-load',(_event,code,description,url)=>console.error(`[window] load failed (${code}): ${description} · ${url}`));
   mainWindow.once('ready-to-show',()=>mainWindow.show());
   if(dev)mainWindow.loadURL('http://127.0.0.1:5173');else mainWindow.loadFile(path.join(root,'dist','index.html'));
   mainWindow.on('close',event=>{if(tray&&!app.isQuitting){event.preventDefault();mainWindow.hide();}});
