@@ -1,0 +1,26 @@
+.appearance-panel{display:block;min-height:0}
+.screen-preview-wrap{width:100%;display:flex;flex-direction:column;gap:7px;align-items:center}
+.screen-preview{position:relative;display:flex;flex-direction:column;width:100%;height:158px;flex:0 0 158px;overflow:hidden;border:1px solid var(--stroke);border-radius:5px;background:radial-gradient(ellipse at 65% 25%,#fff 0%,#f6d8d5 72%,#e9cecf 100%);box-shadow:0 2px 7px #28202212}
+.screen-preview.dark{background:radial-gradient(ellipse at 65% 25%,#40333c 0%,#27232d 72%,#201f27 100%)}
+.preview-taskbar{position:absolute;z-index:2;right:0;bottom:0;left:0;height:14px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-top:1px solid #ded8d7;background:#f7f5f4eF;color:#777078;backdrop-filter:blur(5px)}
+.screen-preview.dark .preview-taskbar{border-color:#48414a;background:#302c34eF;color:#c9c2ca}
+.taskbar-start,.taskbar-tray,.taskbar-apps{display:flex;align-items:center;gap:2px}
+.taskbar-start{width:7px;height:7px;display:grid;grid-template-columns:repeat(2,2px);grid-template-rows:repeat(2,2px);gap:1px}
+.taskbar-start i{width:2px;height:2px;border-radius:.5px;background:currentColor}
+.taskbar-apps i{width:4px;height:4px;border-radius:1.5px;background:currentColor;opacity:.75}
+.taskbar-tray i{width:2px;height:4px;border-radius:2px;background:currentColor;opacity:.75}
+.taskbar-tray b{width:4px;height:3px;margin-left:1px;border-radius:1px;background:currentColor;opacity:.75}
+.screen-preview-mascot{position:relative;z-index:1;display:block;flex:0 0 auto;pointer-events:none}
+.screen-preview-mascot[data-corner$='left']{align-self:flex-start}
+.screen-preview-mascot[data-corner$='right']{align-self:flex-end}
+.screen-preview-mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.screen-preview-eyes{transform:translate(0,0);transition:transform .35s ease-out}
+.screen-preview-mascot.follows-cursor .screen-preview-eyes{animation:preview-eyes-follow 3.8s ease-in-out infinite alternate}
+@keyframes preview-eyes-follow{0%{transform:translate(-.6px,.3px)}100%{transform:translate(.6px,-.3px)}}
+.screen-preview-wrap>small{color:var(--muted-text);font-size:9px;text-align:center;line-height:1.3}
+.appearance-dock{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.appearance-dock-item{width:100%;min-width:0;min-height:0;padding:12px;border:1px solid var(--stroke);border-radius:13px;background:var(--surface);box-shadow:0 4px 14px #2925240a}
+.appearance-dock-item>label{display:block;margin-bottom:8px;color:var(--ink);font-size:11px;font-weight:600}
+.appearance-dock-item .ui-select-trigger{height:35px;background:var(--surface)}
+.dock-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:11px}
+@media(prefers-reduced-motion:reduce){.screen-preview-eyes,.screen-preview-mascot.follows-cursor .screen-preview-eyes{animation:none;transition:none}}

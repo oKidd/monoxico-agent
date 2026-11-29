@@ -1,0 +1,36 @@
+:root[data-theme='dark']{color-scheme:dark;--surface:#211d1e;--surface-soft:#292324;--pink-soft:#4b3035;--pink-mid:#684149;--brand:#dd8992;--stroke:#403536;--ink:#f2e9e9;--muted-text:#b9a9a9;color:var(--ink);background:#191617}
+:root[data-theme='dark'] body{background:radial-gradient(ellipse at 50% 3%,#2b2425 0%,#191617 72%)}
+:root[data-theme='dark'] .window{background:var(--surface);border-color:var(--stroke);box-shadow:0 24px 80px #0008,0 2px 8px #0006}
+:root[data-theme='dark'] .titlebar{background:#302829;border-color:var(--stroke);color:#c6b8b8}
+:root[data-theme='dark'] aside{background:linear-gradient(180deg,#211d1e 0%,#241f20 62%,#292324 100%);border-color:var(--stroke)}
+:root[data-theme='dark'] .content{background:linear-gradient(180deg,#211d1e 0%,#211d1e 62%,#251f20 100%)}
+:root[data-theme='dark'] nav button.selected{color:var(--ink);background:#4b3035}
+:root[data-theme='dark'] nav button:hover{color:var(--ink);background:#39282b}
+:root[data-theme='dark'] .sidebar-bottom, :root[data-theme='dark'] .row-card, :root[data-theme='dark'] .form-card{border-color:var(--stroke)}
+:root[data-theme='dark'] .row-card,:root[data-theme='dark'] .form-card{background:#282223;box-shadow:0 4px 14px #0002}
+:root[data-theme='dark'] .row-text b,:root[data-theme='dark'] .form-card>label,:root[data-theme='dark'] .appearance-settings>label,:root[data-theme='dark'] .heading h1,:root[data-theme='dark'] .setting-line b{color:var(--ink)}
+:root[data-theme='dark'] .heading p,:root[data-theme='dark'] .footnote,:root[data-theme='dark'] .form-card p,:root[data-theme='dark'] .setting-line,:root[data-theme='dark'] .appearance-settings small{color:var(--muted-text)}
+:root[data-theme='dark'] .row-icon{background:#39282b;color:var(--brand)}
+:root[data-theme='dark'] .status-pill,:root[data-theme='dark'] .tag{background:#412c30;color:#f0bdc2}
+:root[data-theme='dark'] .notice{background:#292223;border-color:var(--stroke);color:var(--muted-text)}
+:root[data-theme='dark'] .input-wrap,:root[data-theme='dark'] select,:root[data-theme='dark'] .ui-select-trigger,:root[data-theme='dark'] .ui-select-content,:root[data-theme='dark'] .ui-checkbox{background:#211d1e;color:var(--ink);border-color:var(--stroke)}
+:root[data-theme='dark'] .input-wrap input,:root[data-theme='dark'] .ui-input{color:var(--ink)}
+:root[data-theme='dark'] .ui-select-item[data-highlighted],:root[data-theme='dark'] .ui-select-item[data-state=checked]{background:#39282b;color:#f0bdc2}
+:root[data-theme='dark'] .secondary{background:#493237;border-color:#684149;color:#fae9e9}
+:root[data-theme='dark'] .secondary:hover:not(:disabled){background:#5a3940;border-color:var(--brand)}
+:root[data-theme='dark'] .hero-card{background:linear-gradient(125deg,#7e424c 0%,#75404a 54%,#63363e 100%);box-shadow:0 9px 20px #0003}
+:root[data-theme='dark'] .hero-card .hero-mute,:root[data-theme='dark'] .hero-card .hero-mute:hover{background:#302526;border-color:#302526;color:#fff}
+:root[data-theme='dark'] .hero-card .hero-mute.muted,:root[data-theme='dark'] .hero-card .hero-mute.muted:hover{background:#4a3034;border-color:#684149;color:#fff}
+:root[data-theme='dark'] .preview{background:#302526}
+:root[data-theme='dark'] .setting-line,:root[data-theme='dark'] .diagnostic-entry{border-color:var(--stroke)}
+:root[data-theme='dark'] .diagnostic-entry span{color:var(--ink)}
+:root[data-theme='dark'] .preference-row .checkbox-label{color:var(--muted-text)}
+.setting-option{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setting-option b{display:block;color:var(--ink);font-size:11px}
+.setting-option small{display:block;color:var(--muted-text);font-size:10px;line-height:1.45;margin-top:4px}
+.preference-row .checkbox-label{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--muted-text);font-size:10px;cursor:pointer}
+.appearance-options{padding:12px 14px}
+.groq-key-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.groq-key-heading>label{font-size:11px;font-weight:600}
+.groq-key-link{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid var(--stroke);border-radius:7px;background:var(--surface-soft);color:var(--brand);font:inherit;font-size:9px;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background .16s,border-color .16s}
+.groq-key-link:hover{background:var(--pink-soft);border-color:var(--brand)}

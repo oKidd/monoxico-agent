@@ -1,0 +1,58 @@
+{
+  "name": "monoxico",
+  "version": "0.1.0",
+  "description": "Asistente de voz de escritorio Monoxico para Windows",
+  "author": "Monoxico",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "electron:dev": "concurrently -k \"npm:dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "electron": "electron .",
+    "dist:win": "npm run build && node scripts/prepare-windows.cjs && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.1",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-slider": "^1.6.1",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "build": {
+    "appId": "com.monoxico.desktop",
+    "productName": "Monoxico",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/**/*", "assets/**/*", "package.json"],
+    "extraResources": [{ "from": "artifacts/runtime", "to": "runtime" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/monoxico.ico",
+      "artifactName": "Monoxico-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Monoxico",
+      "uninstallDisplayName": "Monoxico"
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^10.0.7",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5",
+    "wait-on": "^9.5.1"
+  }
+}
