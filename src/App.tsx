@@ -260,7 +260,7 @@ export default function App() {
         <nav>{nav.filter(item => item !== 'Diagnóstico' || diagnosticsEnabled).map(item => <button className={section === item ? 'selected' : ''} onClick={() => setSection(item)} key={item}>
           <span className="navico">{[<Mic />, <KeyRound />, <AudioLines />, <Monitor />, <Activity />][nav.indexOf(item)]}</span>{item}<ChevronRight className="chev" />
         </button>)}</nav>
-        <div className="sidebar-bottom"><div className="avatar"><img src="/images/app-icon.png" alt="Monoxico" draggable={false} /></div><div><b>Monoxico</b><small>Versión 0.1.0</small></div></div>
+        <div className="sidebar-bottom"><div className="avatar"><img src="./images/app-icon.png" alt="Monoxico" draggable={false} /></div><div><b>Monoxico</b><small>Versión 0.1.2</small></div></div>
       </aside>
       <section className="content" ref={contentRef}>
         <div className="section-view" key={section}>
@@ -315,8 +315,8 @@ export default function App() {
             <div className="screen-preview-wrap">
               <div className={`screen-preview${darkMode ? ' dark' : ''}`} aria-label="Vista previa aproximada de la pantalla">
                 <div className={`screen-preview-mascot${followCursor ? ' follows-cursor' : ''}`} data-corner={`${previewAtTop?'top':'bottom'}-${previewAtLeft?'left':'right'}`} style={{width:previewMascotSize,height:previewMascotSize*555/765,marginTop:previewAtTop?previewMargin:'auto',marginBottom:previewAtTop?'auto':previewMargin+15,marginLeft:previewAtLeft?previewMargin:'auto',marginRight:previewAtLeft?'auto':previewMargin}}>
-                  <img src="/images/mascot-cara.png" alt="" />
-                  <img className="screen-preview-eyes" src="/images/mascot-ojos.png" alt="" />
+                  <img src="./images/mascot-cara.png" alt="" />
+                  <img className="screen-preview-eyes" src="./images/mascot-ojos.png" alt="" />
                 </div>
                 <div className="preview-taskbar" aria-hidden="true"><span className="taskbar-start"><i /><i /><i /><i /></span><span className="taskbar-apps"><i /><i /><i /></span><span className="taskbar-tray"><i /><i /><b /></span></div>
               </div>

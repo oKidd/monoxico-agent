@@ -84,8 +84,8 @@ function Mascot() {
 
   return <div className={`mascot-scene${talking && status === 'Respondiendo' ? ' talking' : ''}`} aria-hidden="true">
     <div className="mascot-art">
-      <img src="/images/mascot-cara.png" draggable={false} alt="" />
-      <img ref={eyes} className="mascot-eyes" src="/images/mascot-ojos.png" draggable={false} alt="" />
+      <img src="./images/mascot-cara.png" draggable={false} alt="" />
+      <img ref={eyes} className="mascot-eyes" src="./images/mascot-ojos.png" draggable={false} alt="" />
     </div>
   </div>;
 }
