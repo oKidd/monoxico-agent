@@ -260,7 +260,7 @@ export default function App() {
         <nav>{nav.filter(item => item !== 'Diagnóstico' || diagnosticsEnabled).map(item => <button className={section === item ? 'selected' : ''} onClick={() => setSection(item)} key={item}>
           <span className="navico">{[<Mic />, <KeyRound />, <AudioLines />, <Monitor />, <Activity />][nav.indexOf(item)]}</span>{item}<ChevronRight className="chev" />
         </button>)}</nav>
-        <div className="sidebar-bottom"><div className="avatar"><img src="./images/app-icon.png" alt="Monoxico" draggable={false} /></div><div><b>Monoxico</b><small>Versión 0.1.2</small></div></div>
+        <div className="sidebar-bottom"><div className="avatar"><img src="./images/app-icon.png" alt="Monoxico" draggable={false} /></div><div><b>Monoxico</b><small>Versión 0.1.3</small></div></div>
       </aside>
       <section className="content" ref={contentRef}>
         <div className="section-view" key={section}>

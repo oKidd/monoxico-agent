@@ -118,12 +118,14 @@ async function createPi() {
   if(!key) throw new Error('Configura y guarda tu API key de Groq');
   const piExecutable=app.isPackaged?path.join(process.resourcesPath,'runtime','pi','pi.exe'):'pi';
   if(app.isPackaged&&!fs.existsSync(piExecutable))throw new Error('No se encontró el runtime integrado de Pi');
-  const child=spawn(piExecutable,['--mode','rpc','--model',`groq/${settings.model}`,'--session-dir',path.join(app.getPath('userData'),'sessions'),'--session-id',settings.sessionId||'monochico'],{cwd:app.getPath('home'),windowsHide:true,env:{...process.env,GROQ_API_KEY:key},stdio:['pipe','pipe','pipe']});
+  const piArgs=['--mode','rpc','--model',`groq/${settings.model}`,'--session-dir',path.join(app.getPath('userData'),'sessions'),'--session-id',settings.sessionId||'monochico'];
+  if(process.platform==='win32')piArgs.push('--tools','read,powershell,edit,write,grep,find,ls','--append-system-prompt','Eres el asistente de escritorio Monoxico en Windows. Cuando el usuario pida abrir, cerrar, iniciar o cambiar algo en el PC, ejecuta la acción con la herramienta PowerShell; no respondas solo con instrucciones. Usa Start-Process para abrir programas y verifica el resultado antes de afirmar que funcionó. Si una acción requiere permisos de administrador, explícalo y pide al usuario que reinicie Monoxico como administrador; nunca afirmes que tienes elevación automática.');
+  const child=spawn(piExecutable,piArgs,{cwd:app.getPath('home'),windowsHide:true,env:{...process.env,GROQ_API_KEY:key},stdio:['pipe','pipe','pipe']});
   const lines=createInterface({input:child.stdout});
   const queue=[]; let waiter=null,exited=false;
   lines.on('line',line=>{try{const v=JSON.parse(line); if(waiter){const pending=waiter;waiter=null;clearTimeout(pending.timer);pending.resolve(v);}else queue.push(v);}catch{}});
   child.once('exit',()=>{exited=true;if(waiter){const pending=waiter;waiter=null;clearTimeout(pending.timer);pending.reject(new Error('Pi cerró el canal RPC'));}});
-  child.stderr.on('data',data=>diagnostic('Pi stderr',`Salida de error (${String(data).length} caracteres)`));
+  child.stderr.on('data',data=>{const message=String(data).trim();if(message)diagnostic('Pi stderr',message.slice(0,400));});
   const client={child,model:settings.model,queue,lines,next:()=>new Promise((resolve,reject)=>{if(queue.length)return resolve(queue.shift());if(exited)return reject(new Error('Pi cerró el canal RPC'));const pending={resolve,reject,timer:null};waiter=pending;pending.timer=setTimeout(()=>{if(waiter===pending)waiter=null;reject(new Error('Pi no respondió en 120 segundos'));},120000);})};
   child.on('error',err=>diagnostic('Pi',err.message)); pi=client; return client;
 }
@@ -133,6 +135,8 @@ async function promptPi(text) {
   let accepted=false,response='',error=null;
   while(true){
     const r=await client.next();
+    if(r.type==='tool_execution_start'){diagnostic('Ejecución Pi',`Iniciando herramienta: ${r.toolName||'desconocida'}`);continue;}
+    if(r.type==='tool_execution_end'){const detail=r.isError?(r.result?.content||[]).filter(item=>item.type==='text').map(item=>item.text).join(' ').slice(0,300):'completada';diagnostic('Ejecución Pi',`${r.toolName||'Herramienta'} ${r.isError?`falló: ${detail}`:detail}`);continue;}
     if(r.type==='compaction_start'){updateSessionContext({compacting:true,compactionMessage:`Comprimiendo contexto (${r.reason||'automático'})…`});continue;}
     if(r.type==='compaction_end'){const failed=!!r.errorMessage||r.aborted===true;updateSessionContext({compacting:false,compactionMessage:failed?'La compresión no se completó.':'Última compresión completada.',lastCompactionAt:Date.now(),tokensBefore:r.result?.tokensBefore??null,estimatedTokensAfter:r.result?.estimatedTokensAfter??null});continue;}
     if(r.type==='response'&&r.id==='voice-prompt'){if(!r.success)throw new Error(`Pi rechazó la instrucción: ${r.error||'desconocido'}`);accepted=true;if(r.data?.disposition==='handled'){await safeRefreshSessionStats(client);return '';}}
